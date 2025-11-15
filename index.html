@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Kawaii Cookbook</title>
+
+    <!-- Cute Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #f7efe7; /* soft beige */
+            margin: 0;
+            padding: 0;
+            color: #5b4636; /* warm brown */
+        }
+
+        header {
+            background: #eac9a6; /* soft latte color */
+            color: #5b4636;
+            padding: 30px 10px;
+            text-align: center;
+            border-bottom: 4px solid #d7b594;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            margin-top: 5px;
+        }
+
+        .recipe-list {
+            padding: 25px;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .recipe {
+            background: #fff9f3;
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 6px 15px rgba(120, 90, 60, 0.12);
+            border: 2px solid #f0e2d2;
+        }
+
+        .recipe h2 {
+            color: #d89b72; /* caramel color */
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        h3 {
+            color: #85624f;
+            margin-bottom: 5px;
+        }
+
+        ul, ol {
+            padding-left: 20px;
+        }
+
+        li {
+            margin-bottom: 5px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 18px;
+            background: #eac9a6;
+            color: #5b4636;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: 0.2s;
+            border: 2px solid #d7b594;
+        }
+
+        .btn:hover {
+            background: #f3dcc3;
+        }
+
+        /* Cute deco emoji */
+        .emoji {
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>My Kawaii Cookbook 🍪✨</h1>
+    <p>Soft, cozy, yummy recipes — made with love ♡</p>
+</header>
+
+<div class="recipe-list" id="recipeList"></div>
+
+<script>
+// Your recipes
+const recipes = [
+    {
+        name: "Chocolate Chip Cookies 🍪",
+        ingredients: ["2 cups flour", "1/2 cup sugar", "1 cup chocolate chips", "1 egg", "1/2 cup butter"],
+        steps: ["Mix ingredients.", "Roll into balls.", "Bake at 350°F for 12 minutes."]
+    },
+    {
+        name: "Spaghetti 🍝",
+        ingredients: ["1 pack spaghetti", "Tomato sauce", "Salt", "Olive oil"],
+        steps: ["Boil spaghetti.", "Warm sauce.", "Mix and serve."]
+    }
+];
+
+const recipeList = document.getElementById("recipeList");
+
+// Display recipes
+recipes.forEach(recipe => {
+    const div = document.createElement("div");
+    div.className = "recipe";
+
+    div.innerHTML = `
+        <h2>${recipe.name}</h2>
+        <h3>Ingredients:</h3>
+        <ul>${recipe.ingredients.map(i => `<li>• ${i}</li>`).join("")}</ul>
+       
+        <h3>Steps:</h3>
+        <ol>${recipe.steps.map(s => `<li>${s}</li>`).join("")}</ol>
+
+        <a class="btn">View Recipe ♡</a>
+    `;
+
+    recipeList.appendChild(div);
+});
+</script>
+
+</body>
+</html>
